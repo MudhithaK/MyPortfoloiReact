@@ -1,6 +1,8 @@
 import React from "react";
 import { Github, Mail, ArrowDown, Code2, GraduationCap, UserRound, Menu, X, Award,Linkedin } from "lucide-react";
 import { useState } from "react";
+import profilePic from './assets/profile.jpg';
+import bgVideo from './assets/background.mp4';
 
 const skills = [
   "Java", "JavaScript", "React", "React Native", "Node.js", 
@@ -87,7 +89,7 @@ function App() {
             playsInline 
             className="bg-video"
   >
-            <source src="/background.mp4" type="video/mp4" />
+            <source src={bgVideo} type="video/mp4" />
               Your browser does not support the video tag.
           </video>
   
@@ -144,7 +146,7 @@ function App() {
               <UserRound size={105} strokeWidth={1.2} />
                <img
                 className="profile-photo"
-                src="/profile.jpg"
+                src={profilePic}
                 alt="Mudhitha Kalpani"
                 />
             </div>
