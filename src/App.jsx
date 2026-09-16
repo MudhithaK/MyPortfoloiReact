@@ -4,6 +4,14 @@ import { useState } from "react";
 import profilePic from './assets/profile.jpg';
 import bgVideo from './assets/background.mp4';
 
+import library from "./assets/library.png";
+import brain from "./assets/brain.png";
+import move from "./assets/move.png";
+import wedding from "./assets/wedding.png";
+import food from "./assets/food.png";
+import laptop from "./assets/laptop.png";
+import iot from "./assets/iot.png";
+
 const skills = [
   "Java", "JavaScript", "React", "React Native", "Node.js", 
   "Python","AI","Machine Learning","Deep Learning", "MongoDB", "MySQL", "HTML", "CSS", "Git", "REST APIs", "AWS"
@@ -18,37 +26,44 @@ const projects = [
   {
     title: "Library Management System",
     text: "Developed a Library Management System using Java and MySQL (XAMPP) to manage book records, user data, and borrowing processes. Implemented features such as book issue/return with receipt tracking, search functionality, and database integration.",
-    tags: ["Java", "MySQL", "XAMPP"]
+    tags: ["Java", "MySQL", "XAMPP"],
+    image:library
   },
   {
     title: "Brain Tumor Detection",
     text: "A deep-learning project using transfer learning with EfficientNetB0 to classify brain tumor images into four classes.",
-    tags: ["Python", "TensorFlow", "EfficientNetB0", "Deep Learning"]
+    tags: ["Python", "TensorFlow", "EfficientNetB0", "Deep Learning"],
+    image: brain
   },
   {
     title: "Film Views Predictor",
     text: "Built a machine learning web application to predict film view counts using Flask and Random Forest algorithm. ",
-    tags: ["Python", "Flask", "Random Forest"]
+    tags: ["Python", "Flask", "Random Forest"],
+    image: move
   },
   {
     title: "Wedding Cost Finder & Calculator",
     text: "A web application for finding wedding-related services and estimating costs.",
-    tags: ["React", "Node.js", "MongoDB"]
+    tags: ["React", "Node.js", "MongoDB"],
+    image: wedding
   },
   {
     title: "Food Ordering System",
     text: "A web application for ordering food from different restaurants.",
-    tags: ["React", "Node.js", "MongoDB"]
+    tags: ["React", "Node.js", "MongoDB"],
+    image: food
   },
   {
     title: "Laptop Price Prediction System",
     text: "A web application for predicting laptop prices based on their specifications.",
-    tags: ["Python", "Machine Learning", "Scikit-learn"]
+    tags: ["Python", "Machine Learning", "Scikit-learn"],
+    image: laptop
   },
   {
     title: "Real-Time IoT-Based Environment Monitoring & Alerting System with ESP32",
     text: "A System for monitoring environmental conditions in real-time and sending alerts.",
-    tags: ["Python", "IoT", "ESP32"]
+    tags: ["Python", "IoT", "ESP32"],
+    image: iot
   }
 
 ];
@@ -273,26 +288,36 @@ function App() {
         
         </section>
 
-        <section id="projects" className="section">
-          <div className="container">
-            <div className="section-heading">
-              <p className="eyebrow">PROJECTS</p>
-              <h2>Selected Work</h2>
+       <section id="projects" className="section">
+       <div className="container">
+        <div className="section-heading">
+          <p className="eyebrow">PROJECTS</p>
+          <h2>Selected Work</h2>
+        </div>
+
+        <div className="projects-grid">
+          {projects.map((project) => (
+          <article className="project-card" key={project.title}>
+          <h3>{project.title}</h3>
+            <div className="project-image">
+              <img
+              src={project.image}
+              alt={project.title}
+              />
             </div>
 
-            <div className="projects-grid">
-              {projects.map((project) => (
-                <article className="project-card" key={project.title}>
-                  <div className="project-icon"><Code2 /></div>
-                  <h3>{project.title}</h3>
-                  <p>{project.text}</p>
-                  <div className="tags">
-                    {project.tags.map((tag) => <span key={tag}>{tag}</span>)}
-                  </div>
-                </article>
-              ))}
+            <p>{project.text}</p>
+
+            <div className="tags">
+              {project.tags.map((tag) => (
+              <span key={tag}>{tag}</span>
+            ))}
             </div>
+
+          </article>
+          ))}
           </div>
+        </div>
         </section>
 
         <section id="education" className="section alt">
