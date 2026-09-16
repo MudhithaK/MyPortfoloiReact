@@ -3,6 +3,7 @@ import { Github, Mail, ArrowDown, Code2, GraduationCap, UserRound, Menu, X, Awar
 import { useState } from "react";
 import profilePic from './assets/profile.jpg';
 import bgVideo from './assets/background.mp4';
+import { useRef, useEffect } from "react";
 
 import library from "./assets/library.png";
 import brain from "./assets/brain.png";
@@ -12,15 +13,31 @@ import food from "./assets/food.png";
 import laptop from "./assets/laptop.png";
 import iot from "./assets/iot.png";
 
-const skills = [
-  "Java", "JavaScript", "React", "React Native", "Node.js", 
-  "Python","AI","Machine Learning","Deep Learning", "MongoDB", "MySQL", "HTML", "CSS", "Git", "REST APIs", "AWS"
-];
 
 const softSkills = [
   "Leadership","Problem Solving",
   "Team Collaboration","Communication","Adaptability","Time Management", "Critical Thinking"
 ];
+
+const skills = [
+  { name: "Java", level: 80, color: "#a40fa284" },
+  { name: "JavaScript", level: 85, color: "#a40fa284" },
+  { name: "React", level: 80, color: "#d33fd184" },
+  { name: "React Native", level: 75, color: "#d33fd184" },
+  { name: "Node.js", level: 75, color: "#e459e284"},
+  { name: "Python", level: 85, color: "#e459e284" },
+  { name: "AI", level: 70, color: "#ec69ea84" },
+  { name: "Machine Learning", level: 75, color: "#ec69ea84" },
+  { name: "Deep Learning", level: 70, color: "#f183ef84" },
+  { name: "MongoDB", level: 75, color: "#f183ef84" },
+  { name: "MySQL", level: 75, color: "#f393f184" },
+  { name: "HTML", level: 90, color: "#f393f184" },
+  { name: "CSS", level: 85, color: "#f3a3f184" },
+  { name: "Git", level: 90, color: "#f3a3f184" },
+  { name: "REST APIs", level: 80, color: "#edb0eb84" },
+  { name: "AWS", level: 65, color: "#edb0eb84" },
+];
+
 
 const projects = [
   {
@@ -72,6 +89,25 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const closeMenu = () => setMenuOpen(false);
+  const [skillsVisible, setSkillsVisible] = useState(false);
+const skillsRef = useRef(null);
+
+useEffect(() => {
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      if (entry.isIntersecting) {
+        setSkillsVisible(true);
+        observer.disconnect(); // only animate once
+      }
+    },
+    { threshold: 0.3 }
+  );
+
+  if (skillsRef.current) observer.observe(skillsRef.current);
+
+  return () => observer.disconnect();
+}, []);
+
 
   return (
     <div className="app">
@@ -255,38 +291,52 @@ function App() {
           </div>
         </section>
 
-        <section id="skills" className="section alt">
+
+        <section id="skills" className="section alt" ref={skillsRef}>
           <div className="container">
             <div className="section-heading">
               <p className="eyebrow">MY SKILLS</p>
               <h2>Technologies I Work With</h2>
             </div>
 
-            <div className="skills-grid">
-              {skills.map((skill) => <div className="skill" key={skill}>{skill}</div>)}
-            </div>
-          </div>
-
-
-          {/* Soft Skills Category */}
-          <div className="container">
-          <div className="section-heading">
-              <p className="eyebrow"></p>
-              <h2>Soft Skills</h2>
-          </div>
-          <div className="skills-group">
-            <div className="skills-grid">
-              {softSkills.map((skill) => (
-              <div className="skill soft-skill" key={skill}>
-                {skill}
+           <div className="skills-bars-grid">
+            {skills.map((skill, index) => (
+            <div className="skill-bar" key={skill.name}>
+              <div className="skill-bar-track">
+                <div className="skill-bar-fill"
+                  style={{
+                    width: skillsVisible ? `${skill.level}%` : "0%",
+                    backgroundColor: skill.color,
+                    transitionDelay: `${index * 80}ms`,
+                    }}>
+                 <span className="skill-bar-label">{skill.name}</span>
+                </div>
               </div>
-              ))}
+              <span className="skill-bar-percent">
+               {skillsVisible ? `${skill.level}%` : "0%"}
+              </span>
+            </div>
+            ))}
             </div>
           </div>
+
+        <div className="container">
+          <div className="section-heading">
+            <p className="eyebrow"></p>
+            <h2>Soft Skills</h2>
           </div>
-      
-        
-        </section>
+        <div className="skills-group">
+          <div className="skills-grid">
+            {softSkills.map((skill) => (
+              <div className="skill soft-skill" key={skill}>
+              {skill}
+              </div>
+            ))}
+         </div>
+        </div>
+      </div>
+      </section>
+
 
        <section id="projects" className="section">
        <div className="container">
